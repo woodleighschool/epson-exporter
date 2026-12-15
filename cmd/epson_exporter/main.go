@@ -8,8 +8,6 @@ import (
 	"os"
 
 	"github.com/alecthomas/kingpin/v2"
-	"github.com/prometheus/client_golang/prometheus"
-	"github.com/prometheus/client_golang/prometheus/collectors"
 	versioncollector "github.com/prometheus/client_golang/prometheus/collectors/version"
 	"github.com/prometheus/client_golang/prometheus/promhttp"
 	"github.com/prometheus/exporter-toolkit/bootstrap"
@@ -60,20 +58,7 @@ func newMetricsHandler(b *bootstrap.Bootstrap) (http.Handler, error) {
 
 	b.Handle("/probe", exporter.NewProbeHandler(cfg, b.Logger))
 
-	registry := prometheus.NewRegistry()
-	registry.MustRegister(versioncollector.NewCollector("epson_exporter"))
-	if !b.DisableExporterMetrics {
-		registry.MustRegister(
-			collectors.NewGoCollector(),
-			collectors.NewProcessCollector(collectors.ProcessCollectorOpts{}),
-		)
-	}
+	b.Registry.MustRegister(versioncollector.NewCollector("epson_exporter"))
 
-	handler := promhttp.HandlerFor(registry, promhttp.HandlerOpts{
-		MaxRequestsInFlight: b.MaxRequests,
-	})
-	if !b.DisableExporterMetrics {
-		handler = promhttp.InstrumentMetricHandler(registry, handler)
-	}
-	return handler, nil
+	return promhttp.HandlerFor(b.Registry, promhttp.HandlerOpts{}), nil
 }
