@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.1.11](https://github.com/woodleighschool/epson-exporter/compare/v0.1.10...v0.1.11) (2026-12-17)
+
+
+### Bug Fixes
+
+* **go:** update module golang.org/x/net (v0.62.0 → v0.63.0) ([#112](https://github.com/woodleighschool/epson-exporter/issues/112)) ([5edc55b](https://github.com/woodleighschool/epson-exporter/commit/5edc55b0b60d7c6a4aba4cd4e27b3b1fec9fb99d))
+* **go:** update module golang.org/x/net (v0.63.0 → v0.64.0) ([#127](https://github.com/woodleighschool/epson-exporter/issues/127)) ([e48657d](https://github.com/woodleighschool/epson-exporter/commit/e48657d6aa392c488ea5261497b887694af1cdf6))
+* **go:** update module golang.org/x/net (v0.64.0 → v0.65.0) ([#130](https://github.com/woodleighschool/epson-exporter/issues/130)) ([ee08073](https://github.com/woodleighschool/epson-exporter/commit/ee08073f69e25da6eaa7c5edee594637f86ef6f8))
+* **go:** update prometheus group ([#106](https://github.com/woodleighschool/epson-exporter/issues/106)) ([d4738b5](https://github.com/woodleighschool/epson-exporter/commit/d4738b5ec239064126e35c5b7ad238130e377d42))
+* **metrics:** use the exporter-toolkit 0.21 bootstrap registry ([28bb023](https://github.com/woodleighschool/epson-exporter/commit/28bb02334948b68e2b246c184fa6d1bc5a8ee4d7))
+
 ## [0.1.10](https://github.com/woodleighschool/epson-exporter/compare/v0.1.9...v0.1.10) (2026-11-11)
 
 
