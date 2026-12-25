@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.12](https://github.com/woodleighschool/epson-exporter/compare/v0.1.11...v0.1.12) (2026-12-25)
+
+
+### Bug Fixes
+
+* **go:** update prometheus group ([#140](https://github.com/woodleighschool/epson-exporter/issues/140)) ([41fdda2](https://github.com/woodleighschool/epson-exporter/commit/41fdda2244f375d72f16f0537e9b631d6f93998c))
+
 ## [0.1.11](https://github.com/woodleighschool/epson-exporter/compare/v0.1.10...v0.1.11) (2026-12-17)
 
 
