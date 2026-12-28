@@ -6,11 +6,9 @@
 [![Container](https://img.shields.io/badge/container-ghcr.io-2496ED?logo=github&logoColor=white)](https://github.com/orgs/woodleighschool/packages/container/package/epson-exporter)
 [![License](https://img.shields.io/github/license/woodleighschool/epson-exporter)](https://github.com/woodleighschool/epson-exporter/blob/main/LICENSE)
 
-Prometheus multi-target exporter for Epson printer web interfaces. It reads status and usage pages exposed by WorkForce-style devices.
+Prometheus multi-target exporter for Epson printer status, usage and consumables. It reads the web interface used by Epson WorkForce printers.
 
 ## 🚀 Usage
-
-A container is published with each [release](https://github.com/woodleighschool/epson-exporter/releases/latest):
 
 ```bash
 docker run --rm \
@@ -18,15 +16,15 @@ docker run --rm \
   ghcr.io/woodleighschool/epson-exporter:rolling
 ```
 
-Probe a printer:
+`/metrics` reports on the exporter. To scrape a printer, pass its web interface URL to `/probe`.
 
 ```bash
 curl 'http://127.0.0.1:9788/probe?target=https://192.0.2.10&module=default'
 ```
 
-`/metrics` exposes exporter self-metrics. `/probe` performs the printer scrape.
+A missing `target` or unknown `module` returns HTTP 400. If the printer is unreachable, the exporter returns HTTP 200 with `epson_scrape_success 0`.
 
-A Prometheus scrape job looks like this:
+This Prometheus job uses the printer name as `instance`.
 
 ```yaml
 scrape_configs:
@@ -49,9 +47,9 @@ scrape_configs:
 
 ## ⚙️ Configuration
 
-The built-in `default` module uses a five-second timeout and Epson's standard status paths. It accepts locally issued printer certificates because these devices commonly redirect HTTP to HTTPS.
+The `default` module uses Epson's standard status paths, accepts locally issued printer certificates and times out after 5 seconds.
 
-Use `--config.file=config.yml` only when a printer needs different paths, timeouts, or TLS settings. Start from [`config.example.yml`](config.example.yml), and validate it with the published container:
+For other paths, timeouts or TLS settings, adapt [`config.example.yml`](config.example.yml) and check the configuration before use.
 
 ```bash
 docker run --rm \
@@ -90,24 +88,8 @@ docker run --rm \
 
 ## 🧑‍💻 Development
 
-Run the current checkout directly:
+`mise run test` uses captured printer pages and local HTTP servers.
 
 ```bash
 go run ./cmd/epson_exporter --web.listen-address=:9788
 ```
-
-Repository checks:
-
-```bash
-mise run deps
-mise run build
-mise run test
-mise run lint
-mise run fmt-check
-```
-
-Tests use captured printer pages and local servers; no printer is required.
-
-## 📄 License
-
-Licensed under the [Apache License 2.0](LICENSE).
